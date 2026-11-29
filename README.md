@@ -1,4 +1,4 @@
-# H-i-Quy-Ch-nh-X-c-Tr-n-S-H-u-T-
+# HỒI QUY CHÍNH XÁC TRÊN SỐ HỮU TỈ
 Dự án bài tập lớn của(Ng Duy, Hữu Phước, Phúc Thiện)
 
 ## Hồi Quy Chính Xác Trên Số Hữu Tỉ (Exact Regression over the Rationals)

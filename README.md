@@ -64,7 +64,6 @@ hoi_quy_chinh_xac/
 | `z3/toi_uu.smt2` | ✅ có bản ngoài repo (chưa chạy), repo còn rỗng | |
 | `lean/ToiUu.lean` | ✅ có bản ngoài repo (chưa chạy), repo còn rỗng | |
 
-Cột "Người code" để trống cho nhóm tự điền.
 
 ### Quy ước chung
 - Không dùng `if` / `elif` / `else` (theo cây trên, `kiem_rang_buoc.py` dùng để kiểm tra).

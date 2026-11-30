@@ -1,5 +1,5 @@
 # HỒI QUY CHÍNH XÁC TRÊN SỐ HỮU TỈ
-Dự án bài tập lớn của(Ng Duy, Hữu Phước, Phúc Thiện)
+Dự án bài tập lớn của (Ng Duy, Hữu Phước, Phúc Thiện)
 
 ## Hồi Quy Chính Xác Trên Số Hữu Tỉ (Exact Regression over the Rationals)
 
@@ -12,9 +12,9 @@ so the same input always produces the same output. It needs only the Python 3 st
 
 ## Cấu trúc dự án (khung để nhóm code)
 
-Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**: mọi file bên trong hiện **đang rỗng (0 byte)**, cả nhóm sẽ tự code từng file. Chưa có file nào trong khung này chạy được.
+Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**, cả nhóm sẽ tự code từng file. Các file đánh ✅ và `du_lieu/NGUON.md` đã có nội dung; các file còn lại **đang rỗng (0 byte)**.
 
-Dấu ✅ là ghi chú của nhóm: file đó đã có bản làm xong ngoài repo. Trong repo, file vẫn rỗng cho tới khi chép bản thật vào.
+Trong các file ✅, `doi_chieu_chuan_hoa.py` chạy được ngay bằng Python. `z3/toi_uu.smt2` và `lean/ToiUu.lean` đã có nội dung nhưng **chưa chạy thử** (cần cài Z3, và dựng project Lean có Mathlib).
 
 ```
 hoi_quy_chinh_xac/
@@ -53,42 +53,47 @@ hoi_quy_chinh_xac/
 | `sinh_smt2.py` | rỗng, chờ code | |
 | `sinh_lean.py` | rỗng, chờ code | |
 | `doi_chieu_float.py` | rỗng, chờ code | |
-| `doi_chieu_chuan_hoa.py` | ✅ có bản ngoài repo, repo còn rỗng | |
+| `doi_chieu_chuan_hoa.py` | ✅ đã có, chạy được | |
 | `kiem_rang_buoc.py` | rỗng, chờ code | |
 | `kiem_tra.py` | rỗng, chờ code | |
-| `du_lieu/NGUON.md` | rỗng, chờ code | |
+| `du_lieu/NGUON.md` | đã có mục `cars.csv`, thêm dòng khi tải bộ mới | |
 | `du_lieu/vi_du_4_diem.csv` | rỗng, chờ code | |
-| `du_lieu/cars.csv` | ✅ có bản ngoài repo, repo còn rỗng | |
+| `du_lieu/cars.csv` | ✅ đã có (bản gốc từ Rdatasets, có cột `rownames`) | |
 | `du_lieu/winequality-red.csv` | rỗng, chờ code | |
 | `du_lieu/co2_mm_mlo.csv` | rỗng, chờ code | |
-| `z3/toi_uu.smt2` | ✅ có bản ngoài repo (chưa chạy), repo còn rỗng | |
-| `lean/ToiUu.lean` | ✅ có bản ngoài repo (chưa chạy), repo còn rỗng | |
+| `z3/toi_uu.smt2` | ✅ đã có, chưa chạy thử | |
+| `lean/ToiUu.lean` | ✅ đã có, chưa chạy thử | |
 
 
 ### Quy ước chung
 - Không dùng `if` / `elif` / `else` (theo cây trên, `kiem_rang_buoc.py` dùng để kiểm tra).
+- Không dùng dict / bảng băm (hash map).
 - Chỉ dùng thư viện chuẩn Python, không gọi API.
 - Cùng dữ liệu luôn cho cùng kết quả.
 
-Lưu ý về `lean/`: hiện mới có `ToiUu.lean` rỗng, **chưa** có `lakefile`, `lean-toolchain` hay Mathlib (project Lean cần được dựng riêng).
+Lưu ý về `lean/`: hiện mới có `ToiUu.lean`, **chưa** có `lakefile`, `lean-toolchain` hay Mathlib (project Lean cần được dựng riêng).
 
 ## Bản tham khảo đã có: `rational_regression/`
 
-Bản cài đặt này đã có sẵn trong repo (kèm test), nằm ngoài khung ở trên và được giữ nguyên.
+Bản cài đặt này đã có sẵn trong repo (kèm test), nằm ngoài khung ở trên.
 
 ### Phương pháp / Method
 Giải hệ phương trình chuẩn `(XᵀX)·β = Xᵀy` bằng khử Gauss–Jordan trên `Fraction`.
 Nếu `XᵀX` suy biến (ví dụ có cột trùng lặp / tỉ lệ), chương trình báo `SingularMatrixError`.
 
 ### Sử dụng / Usage
-CSV có dòng tiêu đề; **cột cuối là y**. Giá trị có thể là số nguyên, thập phân (`0.1` = đúng 1/10) hoặc phân số (`3/4`).
+CSV có dòng tiêu đề. Mặc định **cột cuối là y**, mọi cột còn lại là x. Dùng `--x` và `--y` để chọn cột theo tên; cột không được chọn (như `rownames`) bị bỏ qua. Giá trị có thể là số nguyên, thập phân (`0.1` = đúng 1/10) hoặc phân số (`3/4`).
 
 ```bash
 # Hồi quy tuyến tính (mọi cột trừ cột cuối là biến x1, x2, ...)
 python3 -m rational_regression examples/sample.csv --mode linear
 
-# Hồi quy đa thức bậc 2 theo cột đầu tiên
+# Hồi quy đa thức bậc 2 theo cột x đầu tiên
 python3 -m rational_regression examples/sample.csv --mode poly --degree 2
+
+# Chọn cột theo tên: bộ cars có cột rownames ở đầu, phải bỏ qua
+python3 -m rational_regression hoi_quy_chinh_xac/du_lieu/cars.csv --x speed --y dist
+# -> y = -301042/17125 + 26937/6850*speed  (≈ -17.579095 + 3.932409*speed, khớp lm(dist ~ speed) của R)
 ```
 
 Ví dụ kết quả / Example output:

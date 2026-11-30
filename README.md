@@ -73,28 +73,22 @@ Lưu ý về `lean/`: hiện mới có `ToiUu.lean` rỗng, **chưa** có `lakef
 
 ## Bản tham khảo đã có: `rational_regression/`
 
-Bản cài đặt này đã có sẵn trong repo (kèm test), nằm ngoài khung ở trên và được giữ nguyên.
+Bản cài đặt này đã có sẵn trong repo (kèm test), nằm ngoài khung ở trên. Chỉ `cli.py` được sửa để bỏ dict, theo quy ước chung.
 
 ### Phương pháp / Method
 Giải hệ phương trình chuẩn `(XᵀX)·β = Xᵀy` bằng khử Gauss–Jordan trên `Fraction`.
 Nếu `XᵀX` suy biến (ví dụ có cột trùng lặp / tỉ lệ), chương trình báo `SingularMatrixError`.
 
 ### Sử dụng / Usage
-CSV có dòng tiêu đề. Mặc định **cột cuối là y**, mọi cột còn lại là x. Dùng `--x` và `--y` để chọn cột theo tên; cột không được chọn (như `rownames`) bị bỏ qua. Giá trị có thể là số nguyên, thập phân (`0.1` = đúng 1/10) hoặc phân số (`3/4`).
+CSV có dòng tiêu đề; **cột cuối là y**. Giá trị có thể là số nguyên, thập phân (`0.1` = đúng 1/10) hoặc phân số (`3/4`).
 
 ```bash
 # Hồi quy tuyến tính (mọi cột trừ cột cuối là biến x1, x2, ...)
 python3 -m rational_regression examples/sample.csv --mode linear
 
-# Hồi quy đa thức bậc 2 theo cột x đầu tiên
+# Hồi quy đa thức bậc 2 theo cột đầu tiên
 python3 -m rational_regression examples/sample.csv --mode poly --degree 2
-
-# Chọn cột theo tên: bộ cars có cột rownames ở đầu, phải bỏ qua
-python3 -m rational_regression examples/cars.csv --x speed --y dist
-# -> y = -301042/17125 + 26937/6850*speed  (≈ -17.579095 + 3.932409*speed, khớp lm(dist ~ speed) của R)
 ```
-
-`examples/cars.csv` là bộ `cars` của R, bản CSV gốc từ Rdatasets (https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/cars.csv), tải ngày 2026-12-01, giữ nguyên cột `rownames`.
 
 Ví dụ kết quả / Example output:
 ```

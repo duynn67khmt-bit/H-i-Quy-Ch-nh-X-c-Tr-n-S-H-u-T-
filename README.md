@@ -12,9 +12,7 @@ so the same input always produces the same output. It needs only the Python 3 st
 
 ## Cấu trúc dự án (khung để nhóm code)
 
-Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**, cả nhóm sẽ tự code từng file. Các file đánh ✅ và `du_lieu/NGUON.md` đã có nội dung; các file còn lại **đang rỗng (0 byte)**.
-
-Trong các file ✅, `doi_chieu_chuan_hoa.py` chạy được ngay bằng Python. `z3/toi_uu.smt2` và `lean/ToiUu.lean` đã có nội dung nhưng **chưa chạy thử** (cần cài Z3, và dựng project Lean có Mathlib).
+Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**: mọi file bên trong hiện **đang rỗng (0 byte)**, cả nhóm sẽ tự code từng file. Chưa có file nào trong khung này chạy được.
 
 ```
 hoi_quy_chinh_xac/
@@ -26,19 +24,19 @@ hoi_quy_chinh_xac/
 ├─ sinh_smt2.py         dữ liệu → .smt2
 ├─ sinh_lean.py         dữ liệu → .lean
 ├─ doi_chieu_float.py   chính xác vs float
-├─ doi_chieu_chuan_hoa.py  ✅
+├─ doi_chieu_chuan_hoa.py  thô vs chuẩn hóa
 ├─ kiem_rang_buoc.py    không if, chỉ stdlib
 ├─ kiem_tra.py          4 điểm, cars khớp R
 ├─ du_lieu/
 │  ├─ NGUON.md          nguồn, ngày tải
 │  ├─ vi_du_4_diem.csv
-│  ├─ cars.csv          ✅
+│  ├─ cars.csv
 │  ├─ winequality-red.csv
 │  └─ co2_mm_mlo.csv
 ├─ z3/
-│  └─ toi_uu.smt2       ✅ chưa chạy
+│  └─ toi_uu.smt2
 └─ lean/                project Mathlib
-   └─ ToiUu.lean        ✅ chưa chạy
+   └─ ToiUu.lean
 ```
 
 ### Trạng thái và phân công
@@ -53,16 +51,16 @@ hoi_quy_chinh_xac/
 | `sinh_smt2.py` | rỗng, chờ code | |
 | `sinh_lean.py` | rỗng, chờ code | |
 | `doi_chieu_float.py` | rỗng, chờ code | |
-| `doi_chieu_chuan_hoa.py` | ✅ đã có, chạy được | |
+| `doi_chieu_chuan_hoa.py` | rỗng, chờ code | |
 | `kiem_rang_buoc.py` | rỗng, chờ code | |
 | `kiem_tra.py` | rỗng, chờ code | |
-| `du_lieu/NGUON.md` | đã có mục `cars.csv`, thêm dòng khi tải bộ mới | |
+| `du_lieu/NGUON.md` | rỗng, chờ code | |
 | `du_lieu/vi_du_4_diem.csv` | rỗng, chờ code | |
-| `du_lieu/cars.csv` | ✅ đã có (bản gốc từ Rdatasets, có cột `rownames`) | |
+| `du_lieu/cars.csv` | rỗng, chờ code | |
 | `du_lieu/winequality-red.csv` | rỗng, chờ code | |
 | `du_lieu/co2_mm_mlo.csv` | rỗng, chờ code | |
-| `z3/toi_uu.smt2` | ✅ đã có, chưa chạy thử | |
-| `lean/ToiUu.lean` | ✅ đã có, chưa chạy thử | |
+| `z3/toi_uu.smt2` | rỗng, chờ code | |
+| `lean/ToiUu.lean` | rỗng, chờ code | |
 
 
 ### Quy ước chung
@@ -71,11 +69,11 @@ hoi_quy_chinh_xac/
 - Chỉ dùng thư viện chuẩn Python, không gọi API.
 - Cùng dữ liệu luôn cho cùng kết quả.
 
-Lưu ý về `lean/`: hiện mới có `ToiUu.lean`, **chưa** có `lakefile`, `lean-toolchain` hay Mathlib (project Lean cần được dựng riêng).
+Lưu ý về `lean/`: hiện mới có `ToiUu.lean` rỗng, **chưa** có `lakefile`, `lean-toolchain` hay Mathlib (project Lean cần được dựng riêng).
 
 ## Bản tham khảo đã có: `rational_regression/`
 
-Bản cài đặt này đã có sẵn trong repo (kèm test), nằm ngoài khung ở trên.
+Bản cài đặt này đã có sẵn trong repo (kèm test), nằm ngoài khung ở trên và được giữ nguyên.
 
 ### Phương pháp / Method
 Giải hệ phương trình chuẩn `(XᵀX)·β = Xᵀy` bằng khử Gauss–Jordan trên `Fraction`.
@@ -92,9 +90,11 @@ python3 -m rational_regression examples/sample.csv --mode linear
 python3 -m rational_regression examples/sample.csv --mode poly --degree 2
 
 # Chọn cột theo tên: bộ cars có cột rownames ở đầu, phải bỏ qua
-python3 -m rational_regression hoi_quy_chinh_xac/du_lieu/cars.csv --x speed --y dist
+python3 -m rational_regression examples/cars.csv --x speed --y dist
 # -> y = -301042/17125 + 26937/6850*speed  (≈ -17.579095 + 3.932409*speed, khớp lm(dist ~ speed) của R)
 ```
+
+`examples/cars.csv` là bộ `cars` của R, bản CSV gốc từ Rdatasets (https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/cars.csv), tải ngày 2026-12-01, giữ nguyên cột `rownames`.
 
 Ví dụ kết quả / Example output:
 ```

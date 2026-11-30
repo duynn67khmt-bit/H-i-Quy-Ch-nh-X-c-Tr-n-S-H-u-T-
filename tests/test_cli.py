@@ -10,7 +10,7 @@ sys.path.insert(0, ROOT)
 from rational_regression.cli import main  # noqa: E402
 
 SAMPLE = os.path.join(ROOT, "examples", "sample.csv")
-CARS = os.path.join(ROOT, "hoi_quy_chinh_xac", "du_lieu", "cars.csv")
+CARS = os.path.join(ROOT, "examples", "cars.csv")
 
 
 def run(*argv):

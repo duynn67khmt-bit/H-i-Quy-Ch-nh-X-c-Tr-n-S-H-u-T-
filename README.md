@@ -10,6 +10,73 @@ Chỉ dùng thư viện chuẩn Python 3, không cần cài thêm gói hay API n
 Least-squares regression computed exactly with rational numbers. It uses no floating point,
 so the same input always produces the same output. It needs only the Python 3 standard library.
 
+## Cấu trúc dự án (khung để nhóm code)
+
+Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**: mọi file bên trong hiện **đang rỗng (0 byte)**, cả nhóm sẽ tự code từng file. Chưa có file nào trong khung này chạy được.
+
+Dấu ✅ là ghi chú của nhóm: file đó đã có bản làm xong ngoài repo. Trong repo, file vẫn rỗng cho tới khi chép bản thật vào.
+
+```
+hoi_quy_chinh_xac/
+├─ giai_he.py           lõi
+├─ hoi_quy.py           lõi
+├─ nhap_du_lieu.py      CSV → Fraction
+├─ main.py              chạy tất cả
+├─ chung_chi.py         Xᵀe == 0, hạng đủ
+├─ sinh_smt2.py         dữ liệu → .smt2
+├─ sinh_lean.py         dữ liệu → .lean
+├─ doi_chieu_float.py   chính xác vs float
+├─ doi_chieu_chuan_hoa.py  ✅
+├─ kiem_rang_buoc.py    không if, chỉ stdlib
+├─ kiem_tra.py          4 điểm, cars khớp R
+├─ du_lieu/
+│  ├─ NGUON.md          nguồn, ngày tải
+│  ├─ vi_du_4_diem.csv
+│  ├─ cars.csv          ✅
+│  ├─ winequality-red.csv
+│  └─ co2_mm_mlo.csv
+├─ z3/
+│  └─ toi_uu.smt2       ✅ chưa chạy
+└─ lean/                project Mathlib
+   └─ ToiUu.lean        ✅ chưa chạy
+```
+
+### Trạng thái và phân công
+
+| File (trong `hoi_quy_chinh_xac/`) | Trạng thái | Người code |
+|---|---|---|
+| `giai_he.py` | rỗng, chờ code | |
+| `hoi_quy.py` | rỗng, chờ code | |
+| `nhap_du_lieu.py` | rỗng, chờ code | |
+| `main.py` | rỗng, chờ code | |
+| `chung_chi.py` | rỗng, chờ code | |
+| `sinh_smt2.py` | rỗng, chờ code | |
+| `sinh_lean.py` | rỗng, chờ code | |
+| `doi_chieu_float.py` | rỗng, chờ code | |
+| `doi_chieu_chuan_hoa.py` | ✅ có bản ngoài repo, repo còn rỗng | |
+| `kiem_rang_buoc.py` | rỗng, chờ code | |
+| `kiem_tra.py` | rỗng, chờ code | |
+| `du_lieu/NGUON.md` | rỗng, chờ code | |
+| `du_lieu/vi_du_4_diem.csv` | rỗng, chờ code | |
+| `du_lieu/cars.csv` | ✅ có bản ngoài repo, repo còn rỗng | |
+| `du_lieu/winequality-red.csv` | rỗng, chờ code | |
+| `du_lieu/co2_mm_mlo.csv` | rỗng, chờ code | |
+| `z3/toi_uu.smt2` | ✅ có bản ngoài repo (chưa chạy), repo còn rỗng | |
+| `lean/ToiUu.lean` | ✅ có bản ngoài repo (chưa chạy), repo còn rỗng | |
+
+Cột "Người code" để trống cho nhóm tự điền.
+
+### Quy ước chung
+- Không dùng `if` / `elif` / `else` (theo cây trên, `kiem_rang_buoc.py` dùng để kiểm tra).
+- Chỉ dùng thư viện chuẩn Python, không gọi API.
+- Cùng dữ liệu luôn cho cùng kết quả.
+
+Lưu ý về `lean/`: hiện mới có `ToiUu.lean` rỗng, **chưa** có `lakefile`, `lean-toolchain` hay Mathlib (project Lean cần được dựng riêng).
+
+## Bản tham khảo đã có: `rational_regression/`
+
+Bản cài đặt này đã có sẵn trong repo (kèm test), nằm ngoài khung ở trên và được giữ nguyên.
+
 ### Phương pháp / Method
 Giải hệ phương trình chuẩn `(XᵀX)·β = Xᵀy` bằng khử Gauss–Jordan trên `Fraction`.
 Nếu `XᵀX` suy biến (ví dụ có cột trùng lặp / tỉ lệ), chương trình báo `SingularMatrixError`.

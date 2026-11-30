@@ -12,7 +12,7 @@ so the same input always produces the same output. It needs only the Python 3 st
 
 ## Cấu trúc dự án (khung để nhóm code)
 
-Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**, cả nhóm sẽ tự code từng file. Các file đánh ✅ đã có nội dung; các file còn lại **đang rỗng (0 byte)**.
+Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**, cả nhóm sẽ tự code từng file. Các file đánh ✅ và `du_lieu/NGUON.md` đã có nội dung; các file còn lại **đang rỗng (0 byte)**.
 
 Trong các file ✅, `doi_chieu_chuan_hoa.py` chạy được ngay bằng Python. `z3/toi_uu.smt2` và `lean/ToiUu.lean` đã có nội dung nhưng **chưa chạy thử** (cần cài Z3, và dựng project Lean có Mathlib).
 
@@ -67,6 +67,7 @@ hoi_quy_chinh_xac/
 
 ### Quy ước chung
 - Không dùng `if` / `elif` / `else` (theo cây trên, `kiem_rang_buoc.py` dùng để kiểm tra).
+- Không dùng dict / bảng băm (hash map).
 - Chỉ dùng thư viện chuẩn Python, không gọi API.
 - Cùng dữ liệu luôn cho cùng kết quả.
 

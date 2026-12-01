@@ -27,12 +27,8 @@ hoi_quy_chinh_xac/
 ├─ doi_chieu_chuan_hoa.py  thô vs chuẩn hóa
 ├─ kiem_rang_buoc.py    không if, chỉ stdlib
 ├─ kiem_tra.py          4 điểm, cars khớp R
-├─ du_lieu/
-│  ├─ NGUON.md          nguồn, ngày tải
-│  ├─ vi_du_4_diem.csv
-│  ├─ cars.csv
-│  ├─ winequality-red.csv
-│  └─ co2_mm_mlo.csv
+├─ du_lieu/             số liệu do thầy đưa (tạm thời chưa có file .csv)
+│  └─ NGUON.md          nguồn, ngày tải
 ├─ z3/
 │  └─ toi_uu.smt2
 └─ lean/                project Mathlib
@@ -55,10 +51,6 @@ hoi_quy_chinh_xac/
 | `kiem_rang_buoc.py` | rỗng, chờ code | |
 | `kiem_tra.py` | rỗng, chờ code | |
 | `du_lieu/NGUON.md` | rỗng, chờ code | |
-| `du_lieu/vi_du_4_diem.csv` | rỗng, chờ code | |
-| `du_lieu/cars.csv` | rỗng, chờ code | |
-| `du_lieu/winequality-red.csv` | rỗng, chờ code | |
-| `du_lieu/co2_mm_mlo.csv` | rỗng, chờ code | |
 | `z3/toi_uu.smt2` | rỗng, chờ code | |
 | `lean/ToiUu.lean` | rỗng, chờ code | |
 

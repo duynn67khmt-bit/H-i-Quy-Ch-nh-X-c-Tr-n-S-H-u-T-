@@ -10,7 +10,7 @@ Chỉ dùng thư viện chuẩn Python 3, không cần cài thêm gói hay API n
 Least-squares regression computed exactly with rational numbers. It uses no floating point,
 so the same input always produces the same output. It needs only the Python 3 standard library.
 
-## Cấu trúc dự án (khung để nhóm code)
+## Cấu trúc dự án
 
 Thư mục `hoi_quy_chinh_xac/` là **khung đặt sẵn tên file**: mọi file bên trong hiện **đang rỗng (0 byte)**, cả nhóm sẽ tự code từng file. Chưa có file nào trong khung này chạy được.
 

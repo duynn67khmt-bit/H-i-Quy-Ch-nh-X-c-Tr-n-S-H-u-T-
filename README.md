@@ -103,3 +103,7 @@ fit_polynomial([0, 1, 2, 3], [4, 3, "22/5", "37/5"], 2)
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## Giấy phép
+
+Copyright (C) 2026 Ng Duy, Hữu Phước, Phúc Thiện. **Bảo lưu mọi quyền.** Mã nguồn được công khai để xem và chấm điểm; không được sao chép, sửa đổi hay phân phối khi chưa có sự đồng ý của nhóm. Xem file [LICENSE](LICENSE).

@@ -1,0 +1,25 @@
+name: Chấm từng file
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cham:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cài Z3
+        run: sudo apt-get update -q && sudo apt-get install -y -q z3
+
+      - name: Phiên bản công cụ
+        run: python3 --version && z3 --version
+
+      - name: Chấm (bảng kết quả ở trang Summary của lần chạy)
+        run: python3 cong_cu/cham.py
